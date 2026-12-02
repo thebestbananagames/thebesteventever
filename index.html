@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Countdown</title>
+  <title>Bedankt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300&display=swap" rel="stylesheet">
@@ -24,86 +24,19 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 1rem;
-      overflow-x: hidden;
+      padding: 2rem;
     }
 
-    .target-date {
-      font-size: clamp(0.9rem, 2vw, 1.5rem);
-      font-weight: 300;
-      color: #666666;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .countdown {
-      font-size: 17vw;
+    .message {
+      max-width: 900px;
+      font-size: clamp(1.5rem, 4vw, 3rem);
       font-weight: 200;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      white-space: nowrap;
-      margin-bottom: 2rem;
-    }
-
-    .address {
-      font-size: clamp(1.2rem, 3.5vw, 2.5rem);
-      font-weight: 300;
-      color: #333333;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .address:hover,
-    .address:focus {
-      color: #000000;
-      border-bottom-color: #000000;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
     }
   </style>
 </head>
 <body>
-  <div class="target-date">Tuesday, December 1, 2026 — 21:00</div>
-  <div id="countdown" class="countdown">00:00:00:00</div>
-  <a
-    class="address"
-    href="https://rsn.s.gy/LbJ0"
-    target="_blank"
-    rel="noopener noreferrer"
-  >MARIAM MAKEBAPLEIN 1, 9000 GENT</a>
-
-  <script>
-    // Doeldatum: dinsdag 1 december 2026 om 21:00 (Belgische tijd, CET / UTC+1)
-    const targetDate = new Date("2026-12-01T21:00:00+01:00").getTime();
-    const countdownEl = document.getElementById("countdown");
-
-    function pad(num) {
-      return String(num).padStart(2, "0");
-    }
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        countdownEl.textContent = "00:00:00:00";
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      countdownEl.textContent = `${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+  <p class="message">Bedankt om aanwezig te zijn op ons evenement! De resultaten komen binnenkort op deze pagina.</p>
 </body>
 </html>
